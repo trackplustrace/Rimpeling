@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- v1.0.3 — Rimpeling's manual (backlog item 8), Engram's stylesheet (Docs/engram_manual.html there) and form; copy to
+     Docs/TONE_OF_VOICE.md. Mirrored to the public repo with the release job (item 7). -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIMPELING - Manual &amp; Reference</title>
+<style>
+
+  :root {
+    --bg:        #0e1015;
+    --bg2:       #12151a;
+    --bg3:       #181c23;
+    --bg-block:  #1b202a;
+    --border:    #262d39;
+    --teal:      #00d4aa;
+    --teal-dim:  #008a72;
+    --amber:     #e8a440;
+    --purple:    #8a70e8;
+    --magenta:   #c460b0;
+    --text:      #c8d0dc;
+    --text-dim:  #5a6475;
+    --text-label: #76828e;
+    --text-head: #e8edf5;
+    --red:       #ff5f5f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Verdana, sans-serif;
+    font-weight: 400;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  /* Layout */
+  .wrapper {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 40px 0 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-logo {
+    padding: 0 24px 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .nav-logo .wordmark {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    color: var(--teal);
+    display: block;
+  }
+
+  .nav-logo .sub {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-label);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  nav a {
+    display: block;
+    padding: 5px 24px;
+    font-size: 12px;
+    color: var(--text-label);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.15s, border-color 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  nav a:hover { color: var(--text); border-left-color: var(--border); }
+  nav a.active { color: var(--teal); border-left-color: var(--teal); }
+
+  .nav-section-label {
+    padding: 16px 24px 4px;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-label);
+    opacity: 0.5;
+  }
+
+  /* Main content */
+  main {
+    padding: 60px 72px 120px;
+    max-width: 880px;
+  }
+
+  /* Page header */
+  .page-header {
+    margin-bottom: 72px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-header .label {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+
+  .page-header h1 {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--text-head);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  .page-header .tagline {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--text-label);
+    max-width: 580px;
+    line-height: 1.6;
+  }
+
+  .version-badge {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10px;
+    color: var(--teal-dim);
+    border: 1px solid var(--teal-dim);
+    padding: 3px 10px;
+    letter-spacing: 0.1em;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 72px;
+    scroll-margin-top: 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header h2 {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  /* Section accent colours, matched to the app's section headers */
+  .section-header.magenta h2 { color: var(--magenta); }
+  .section-header.amber   h2 { color: var(--amber); }
+  .section-header.purple  h2 { color: var(--purple); }
+  .section-header.teal    h2 { color: var(--teal); }
+
+  .section-header .section-tag {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10px;
+    color: var(--text-label);
+    opacity: 0.6;
+  }
+
+  /* Concept block */
+  .concept {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  .concept.magenta { border-left-color: var(--magenta); }
+  .concept.amber   { border-left-color: var(--amber); }
+  .concept.purple  { border-left-color: var(--purple); }
+
+  .concept p + p { margin-top: 10px; }
+
+  /* Signal flow diagram (SVG) */
+  .sig-svg { width: 100%; height: auto; margin: 8px 0 4px; }
+  .sig-svg .box       { fill: var(--bg-block); stroke: var(--border); stroke-width: 1; }
+  .sig-svg .box.core  { stroke: var(--teal);    fill: rgba(0,212,170,0.08); }
+  .sig-svg .box.in    { stroke: var(--magenta); }
+  .sig-svg .box.fb    { stroke: var(--amber); }
+  .sig-svg .box.mod   { stroke: var(--purple); }
+  .sig-svg .t         { fill: var(--text); }
+  .sig-svg .t.core    { fill: var(--teal); }
+  .sig-svg .t.in      { fill: var(--magenta); }
+  .sig-svg .t.fb      { fill: var(--amber); }
+  .sig-svg .t.mod     { fill: var(--purple); }
+  .sig-svg .wire      { fill: none; stroke: var(--text-dim); stroke-width: 1.3; }
+  .sig-svg .wire.fb   { stroke: var(--amber); }
+  .sig-svg .wire.mod  { stroke: var(--purple); }
+  .sig-svg .grp       { fill: var(--text-dim); font-size: 8px; letter-spacing: 0.16em; }
+  .sig-svg .dot       { fill: var(--amber); }
+  .sig-svg .gw        { fill: var(--bg-block); stroke: var(--teal); stroke-width: 1.2; }
+  .sig-svg .gwx       { stroke: var(--teal); stroke-width: 1; fill: none; }
+  .sig-svg .blbl      { fill: var(--teal); font-size: 7.5px; letter-spacing: 0.12em; }
+
+  /* Parameter table */
+  .param-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .param-table th {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-label);
+    text-align: left;
+    padding: 0 16px 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .param-table td {
+    padding: 9px 16px 9px 0;
+    vertical-align: top;
+    border-bottom: 1px solid #171c24;
+    line-height: 1.5;
+  }
+
+  .param-table tr:last-child td { border-bottom: none; }
+
+  .param-name {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--text-head);
+    white-space: nowrap;
+    padding-right: 24px !important;
+  }
+
+  .param-range {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: var(--teal-dim);
+    white-space: nowrap;
+  }
+
+  .param-desc { color: var(--text); }
+
+  /* Sub-section */
+  .sub-section { margin-bottom: 36px; }
+
+  .sub-section h3 {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 14px;
+  }
+
+  .sub-section h3.purple  { color: var(--purple); }
+  .sub-section h3.teal    { color: var(--teal); }
+  .sub-section h3.magenta { color: var(--magenta); }
+  .sub-section h3.red     { color: var(--red); }
+
+  /* Note / callout */
+  .note {
+    background: #131820;
+    border: 1px solid #1e2838;
+    border-left: 3px solid var(--amber);
+    padding: 14px 18px;
+    font-size: 12.5px;
+    color: var(--text-label);
+    margin: 20px 0;
+    line-height: 1.65;
+  }
+
+  .note.purple  { border-left-color: var(--purple); }
+  .note.teal    { border-left-color: var(--teal); }
+  .note.magenta { border-left-color: var(--magenta); }
+  .note.red     { border-left-color: var(--red); }
+
+  .note strong {
+    font-weight: 600;
+    color: var(--amber);
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .note.purple  strong { color: var(--purple); }
+  .note.teal    strong { color: var(--teal); }
+  .note.magenta strong { color: var(--magenta); }
+  .note.red     strong { color: var(--red); }
+
+  /* Inline code */
+  code {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--teal);
+    background: #0f1419;
+    padding: 1px 5px;
+  }
+
+  /* Prose paragraphs */
+  .prose p { margin-bottom: 14px; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--text-head); font-weight: 400; }
+  .prose em { color: var(--teal); font-style: normal; }
+
+  /* Inline accent spans */
+  span.teal   { color: var(--teal); }
+  span.purple { color: var(--purple); }
+  span.amber  { color: var(--amber); }
+
+  /* Cross-reference links */
+  .prose a, .note a, .param-desc a {
+    color: var(--teal);
+    text-decoration: none;
+    border-bottom: 1px solid var(--teal-dim);
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .prose a:hover, .note a:hover, .param-desc a:hover {
+    color: var(--text-head);
+    border-bottom-color: var(--teal);
+  }
+
+  @media (max-width: 720px) {
+    .wrapper { grid-template-columns: 1fr; }
+    nav { position: relative; height: auto; }
+    main { padding: 32px 24px 80px; }
+  }
+
+  /* The plugin's picture under the header (Docs/assets/rimpeling.png, 2x: Tests/Editor.cpp "screenshot"). */
+  img.shot { display: block; width: 100%; max-width: 916px; height: auto; border: 1px solid var(--border); margin: -32px 0 72px; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<!-- Sidebar nav -->
+<nav>
+  <div class="nav-logo">
+    <span class="wordmark">RIMPELING</span>
+    <span class="sub">Manual &amp; Reference</span>
+  </div>
+
+  <span class="nav-section-label">Introduction</span>
+  <a href="#how-it-works">How It Works</a>
+  <a href="#character">Character &amp; Limits</a>
+  <a href="#signal-chain">Signal Chain</a>
+  <a href="#approach">Approach &amp; Starting Points</a>
+
+  <span class="nav-section-label">The Plugin</span>
+  <a href="#spectrum">Spectrum View</a>
+  <a href="#window">Window &amp; Emitter</a>
+  <a href="#shapes">Shapes A and B</a>
+  <a href="#motion">Motion</a>
+  <a href="#controls">Controls</a>
+
+  <span class="nav-section-label">Presets</span>
+  <a href="#presets">Presets &amp; Shapes</a>
+
+  <span class="nav-section-label">Reference</span>
+  <a href="#under-the-hood">Under the Hood</a>
+  <a href="#interaction">Dials &amp; Controls</a>
+</nav>
+
+<!-- Main -->
+<main>
+
+  <div class="page-header">
+    <div class="label">track+trace</div>
+    <h1>RIMPELING</h1>
+    <p class="tagline">A filter bank that follows a moving drawn curve. Your audio runs through 64 fixed bands, and a shape you draw sets each band's level as it moves across the spectrum.</p>
+    <span class="version-badge">v1.0 Beta</span>
+  </div>
+
+  <img class="shot" src="assets/rimpeling.png" alt="The Rimpeling plugin window: the spectrum view across the top, Shape A and Shape B below it with the Controls column between them.">
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works">
+    <div class="section-header teal">
+      <h2>How It Works</h2>
+      <span class="section-tag">the bank, the curve, the motion</span>
+    </div>
+
+    <div class="concept">
+      <p>Rimpeling splits your audio into 64 bands, spaced evenly in octaves from 20 Hz to 20 kHz, and sets the level of each one. Those levels come from a curve laid across the spectrum: low frequencies on the left, high on the right. Where the curve dips, the bands there are cut. When the curve moves, the cuts move with it.</p>
+      <p>The curve is built from a shape you draw. The shape repeats across the spectrum (<strong>Cycles</strong>) and slides along it (<strong>Rate</strong>), so a sine becomes a row of ripples that travel up or down through your sound.</p>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="teal">A shape is a level across the spectrum</h3>
+      <div class="prose">
+        <p>Read a shape as an EQ curve. A square lays a band of cut next to a band of no cut, and as it moves, that edge rolls through the spectrum. What one frequency hears over time follows from the motion: each frequency meets the shape <strong>Rate × Cycles</strong> times a second, and with Direction set to Out it meets the shape's cycle backwards.</p>
+        <p>To make every frequency rise and fall together, use two layers moving apart (a standing wave, see <a href="#approach">Approach &amp; Starting Points</a>).</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="teal">It only cuts</h3>
+      <div class="prose">
+        <p>With the curve flat, your audio passes through the bank close to unchanged. Every shape takes level away where it dips and never adds a boost or a resonant peak. <strong>Master Depth</strong> sets how far the deepest point of the curve cuts, down to &minus;72 dB.</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="teal">The filters never retune</h3>
+      <div class="prose">
+        <p>The 64 bands are fixed filters. Motion only changes how loud each one is, so nothing in the bank sweeps or retunes while audio plays, and a moving shape glides across the spectrum the way the drawn line moves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARACTER -->
+  <section id="character">
+    <div class="section-header amber">
+      <h2>Character &amp; Limits</h2>
+      <span class="section-tag">read this first</span>
+    </div>
+
+    <div class="prose" style="margin-bottom: 20px;">
+      <p>Rimpeling is at its best with smooth shapes and slow to moderate motion: ripples on pads, drones, and loops, a curve that drifts, a balance that tips from dark to bright. It works on any material, and the effect shows most on sounds with energy across the whole spectrum.</p>
+    </div>
+
+    <div class="note">
+      <strong>About an octave per feature</strong> &nbsp; With 64 bands, the narrowest dip or bump the bank can draw is about an octave wide. Up to about 12 Cycles a sine stays a clear row of ripples; beyond that the ripples blur into a shallower, even cut. Wide notches, tilts, and soft plateaus work well; a narrow comb does not.
+    </div>
+
+    <div class="note amber">
+      <strong>Sharp edges lift a little</strong> &nbsp; A shape with vertical edges, a square for example, can lift a narrow region by up to about 2 dB above the input as an edge passes. Smooth shapes stay within about 0.6 dB.
+    </div>
+
+    <div class="note amber">
+      <strong>The lowest octave</strong> &nbsp; Below about 40 Hz the bank rises by up to about 4.5 dB towards 20 Hz, with a flat curve too. Between 40 Hz and 16 kHz the bank at rest is within about 0.5 dB of the input.
+    </div>
+
+    <div class="note">
+      <strong>Fast motion</strong> &nbsp; The curve is recalculated about 750 times a second. Rate and Cycles each go up to 16, and at both maximums every frequency is swept 256 times a second, faster than the curve can follow smoothly. That is allowed, and it sounds rough.
+    </div>
+
+    <div class="note">
+      <strong>Mono</strong> &nbsp; Left and right run the same filters, so without a Stereo offset the mono sum is the curve. With a Stereo offset each side has its own cut, and the mono sum can dip where the two differ.
+    </div>
+  </section>
+
+  <!-- SIGNAL CHAIN -->
+  <section id="signal-chain">
+    <div class="section-header teal">
+      <h2>Signal Chain</h2>
+      <span class="section-tag">how audio flows</span>
+    </div>
+
+    <svg class="sig-svg" viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" font-family="Verdana, sans-serif" font-size="11">
+      <text class="grp" x="20" y="22">THE CURVE</text>
+      <rect class="box mod" x="20" y="34" width="120" height="40"/><text class="t mod" x="80" y="58" text-anchor="middle">Shape A</text>
+      <rect class="box mod" x="20" y="88" width="120" height="40"/><text class="t mod" x="80" y="112" text-anchor="middle">Shape B</text>
+      <rect class="box" x="180" y="60" width="130" height="40"/><text class="t" x="245" y="84" text-anchor="middle">Mode</text>
+      <rect class="box" x="350" y="60" width="130" height="40"/><text class="t" x="415" y="78" text-anchor="middle">Contrast</text><text class="t" x="415" y="93" text-anchor="middle" font-size="9">Master Depth</text>
+      <rect class="box fb" x="520" y="60" width="150" height="40"/><text class="t fb" x="595" y="78" text-anchor="middle">Window</text><text class="t fb" x="595" y="93" text-anchor="middle" font-size="9">and emitter</text>
+      <path class="wire mod" d="M140 54 H160 V80 H180"/>
+      <path class="wire mod" d="M140 108 H160 V80"/>
+      <path class="wire" d="M310 80 H350"/>
+      <path class="wire" d="M480 80 H520"/>
+      <path class="wire" d="M670 80 H700 V150"/>
+      <text class="blbl" x="708" y="124">BAND LEVELS</text>
+
+      <text class="grp" x="20" y="152">THE AUDIO</text>
+      <rect class="box in" x="20" y="166" width="100" height="40"/><text class="t in" x="70" y="190" text-anchor="middle">Input</text>
+      <rect class="box core" x="180" y="160" width="560" height="52"/><text class="t core" x="460" y="182" text-anchor="middle">Filter bank: 64 fixed bands</text><text class="t" x="460" y="200" text-anchor="middle" font-size="9">each band's level set from the curve, about 750 times a second</text>
+      <rect class="box" x="780" y="166" width="80" height="40"/><text class="t" x="820" y="184" text-anchor="middle">Mix</text><text class="t" x="820" y="198" text-anchor="middle" font-size="9">Output</text>
+      <path class="wire" d="M120 186 H180"/>
+      <path class="wire" d="M740 186 H780"/>
+      <path class="wire" d="M150 186 V230 H820 V206" stroke-dasharray="3 3"/>
+      <text class="blbl" x="430" y="244">DRY</text>
+    </svg>
+
+    <div class="prose" style="margin-top: 16px;">
+      <p>The two shapes are combined by <strong>Mode</strong>: crossfaded, or one bending the other. <strong>Contrast</strong> and <strong>Master Depth</strong> scale the result, and the <strong>window</strong> limits where it acts. The finished curve sets the 64 band levels. The audio itself goes through the bank once; <strong>Mix</strong> blends the bank's output with the dry input and <strong>Output</strong> sets the level. The title-bar power button bypasses the whole plugin with a short fade.</p>
+      <p>Rimpeling reports no latency: nothing looks ahead.</p>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <div class="section-header teal">
+      <h2>Approach &amp; Starting Points</h2>
+      <span class="section-tag">ways in</span>
+    </div>
+
+    <div class="prose" style="margin-bottom: 20px;">
+      <p>The default patch is two sines, A moving out and B moving in at a different speed, blended half and half. Turn Blend to 0 % to hear A alone: one ripple travelling up the spectrum. From there, change one thing at a time and watch the spectrum view, which draws what the bank is doing.</p>
+    </div>
+
+    <table class="param-table">
+      <tr><th>Motion</th><th>How to set it up</th></tr>
+      <tr><td class="param-name">Travelling ripple</td><td class="param-desc">One layer (Blend at 0 % or 100 %), a Sine at 2&ndash;6 Cycles, Rate around 0.1&ndash;0.5 Hz. The ripples move up the spectrum with Direction Out from the emitter at 20 Hz.</td></tr>
+      <tr><td class="param-name">Slow tilt</td><td class="param-desc">Cycles below 1: the bank shows only part of a cycle, a slope that sweeps across. Saw Up at Cycles 0.5 tips the balance from dark to bright.</td></tr>
+      <tr><td class="param-name">Standing wave</td><td class="param-desc">Two Sines with the same Cycles and Rate, A Out and B In, B's Phase at 90&deg;, Blend 50 %. The ripples stop travelling and pulse in place: each peak sinks into a trough and rises back. Sync both layers to the same division, or the still points land somewhere new each time a preset loads.</td></tr>
+      <tr><td class="param-name">Tremolo in one band</td><td class="param-desc">A standing wave with the window's bars around the range you want and tapers on both, so only the mids dip and recover. See the Mid Tremolo preset.</td></tr>
+      <tr><td class="param-name">Endless rise</td><td class="param-desc">A travelling ripple with long tapers on both window edges, so each ripple fades in at the bottom and out at the top. See the Barberpole preset.</td></tr>
+      <tr><td class="param-name">Flow from the middle</td><td class="param-desc">Drag the emitter to 1 kHz: the ripples flow out of it both ways, mirrored. Smooth rounds the point where the two halves meet.</td></tr>
+      <tr><td class="param-name">Bending</td><td class="param-desc">Set Mode to B &gt; A. B no longer adds its own cut; it bends A's ripples, crowding them together in one part of the spectrum and pulling them apart in another. B's AMT sets how far. See Accordion and Whip.</td></tr>
+      <tr><td class="param-name">Moving width</td><td class="param-desc">Stereo at 90&deg;&ndash;180&deg; offsets the right channel's shape from the left's, so the two sides dip at different frequencies and the difference travels.</td></tr>
+    </table>
+
+    <div class="note teal">
+      <strong>The factory presets</strong> &nbsp; Eleven presets show these ideas worked out: Barberpole, Pulsing Ripple, Mid Tremolo, Mid Flutter, Split Pan, Accordion, Bloom, Crosscurrent, Beat Riser, Beat Tilt, and Whip. Hover over a preset's name in the bar to read its note: what it does and which control to try first.
+    </div>
+  </section>
+
+  <!-- SPECTRUM VIEW -->
+  <section id="spectrum">
+    <div class="section-header teal">
+      <h2>Spectrum View</h2>
+      <span class="section-tag">the curve, the bank, the input</span>
+    </div>
+
+    <div class="prose" style="margin-bottom: 20px;">
+      <p>The view across the top draws the curve on the frequency axis, 20 Hz to 20 kHz, with level in dB down the side. The scale follows the Master Depth, so the curve's deepest possible point is always at the bottom of the view.</p>
+    </div>
+
+    <table class="param-table">
+      <tr><th>Element</th><th>What it shows</th></tr>
+      <tr><td class="param-name">The curve</td><td class="param-desc">The solid line and its fill: the level the shapes ask for at each frequency, after Mode, Contrast, the Master Depth, and the window. With a Stereo offset, left and right are drawn apart.</td></tr>
+      <tr><td class="param-name">Response</td><td class="param-desc">The dashed line: what the bank actually makes of the curve. It shows where 64 bands round off a feature that is too narrow, and where an edge lifts. Toggled by the right-hand button under the view.</td></tr>
+      <tr><td class="param-name">Input</td><td class="param-desc">A dim fill behind the curve: the spectrum of the incoming audio, so you can see where your material has energy for the curve to act on. Toggled by the left-hand button under the view.</td></tr>
+      <tr><td class="param-name">Value strip</td><td class="param-desc">Under the view: the window's LOW EDGE and HIGH EDGE (frequency, taper, outside level) and the EMITTER (frequency, Smooth). Drag a value, or click it and type.</td></tr>
+    </table>
+
+    <div class="sub-section" style="margin-top: 28px;">
+      <h3 class="teal">Master Depth and Contrast</h3>
+      <table class="param-table">
+        <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+        <tr><td class="param-name">Master Depth</td><td class="param-range">&minus;72&ndash;0 dB<br>default &minus;48</td><td class="param-desc">The slider left of the view. How far the deepest point of the curve cuts. Each shape's Depth is a share of it, so this one control makes everything deeper or shallower. Its travel is finest near 0 dB.</td></tr>
+        <tr><td class="param-name">Contrast</td><td class="param-range">0&ndash;300 %<br>default 100</td><td class="param-desc">The slider right of the view. Above 100 % it pushes the curve out from its middle towards no cut and full depth, so a sine spends longer at its top and bottom and crosses quickly in between. Below 100 % it draws the curve in towards the middle; at 0 % the curve is a still cut at half depth. It never cuts deeper than the Master Depth and never boosts.</td></tr>
+      </table>
+      <div class="note">
+        <strong>Why Contrast exists</strong> &nbsp; Blending two shapes averages them, and an average swings less than either shape alone. At 200 % Contrast a 50 % blend of two sines spends about as long near no cut and near full depth as one sine does.
+      </div>
+    </div>
+  </section>
+
+  <!-- WINDOW -->
+  <section id="window">
+    <div class="section-header amber">
+      <h2>Window &amp; Emitter</h2>
+      <span class="section-tag">where the curve acts, where it flows from</span>
+    </div>
+
+    <div class="prose" style="margin-bottom: 20px;">
+      <p>The window limits the curve to a range of the spectrum. Its two amber bars sit at the ends by default, so the curve acts everywhere. Drag them in to leave the sub and the top untouched, for example.</p>
+    </div>
+
+    <table class="param-table">
+      <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+      <tr><td class="param-name">Low / High Edge</td><td class="param-range">20 Hz &ndash; 20 kHz</td><td class="param-desc">Drag a bar, or its dot above the view. Outside the bars the curve stops moving and sits at that side's outside level.</td></tr>
+      <tr><td class="param-name">Taper</td><td class="param-range">0&ndash;3 oct</td><td class="param-desc">Drag the handle at the top of the view inwards from a bar. Over this many octaves inside the bar the curve's cut eases in from nothing, on a smooth curve, so a ripple moving through the edge fades in or out instead of being cut off.</td></tr>
+      <tr><td class="param-name">Outside level</td><td class="param-range">&minus;72&ndash;0 dB</td><td class="param-desc">Drag the flat line outside a bar, or its dot beside the view. The level of the spectrum beyond that bar. At 0 dB that part of the sound is untouched.</td></tr>
+    </table>
+
+    <div class="sub-section" style="margin-top: 28px;">
+      <h3 class="amber">The emitter</h3>
+      <div class="prose" style="margin-bottom: 16px;">
+        <p>The dashed line with its dot under the view is where the shapes come from. With Direction set to <strong>Out</strong>, a shape flows out of the emitter; set to <strong>In</strong>, it flows into it. At its default of 20 Hz, Out moves everything up the spectrum. Drag it to the middle and the shape flows both ways from there, mirrored, like ripples from a stone dropped in water.</p>
+      </div>
+      <table class="param-table">
+        <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+        <tr><td class="param-name">Emitter</td><td class="param-range">20 Hz &ndash; 20 kHz<br>default 20 Hz</td><td class="param-desc">Drag the line or its dot. Both shapes flow from (or into) the same point.</td></tr>
+        <tr><td class="param-name">Smooth</td><td class="param-range">0&ndash;2 oct<br>default 0</td><td class="param-desc">Drag a handle at the bottom of the view, either side of the emitter. The mirror makes a sharp corner at the emitter; Smooth rounds it over this many octaves, so the shape flattens into a cap or a bowl there.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- SHAPES -->
+  <section id="shapes">
+    <div class="section-header teal">
+      <h2>Shapes A and B</h2>
+      <span class="section-tag">two layers, each with its own shape and motion</span>
+    </div>
+
+    <div class="prose" style="margin-bottom: 20px;">
+      <p>The two panels below the view are the two layers. Each draws one cycle of its shape in a node editor, with a playhead showing where the bottom of the spectrum is reading the shape right now. Shape B's panel is the same as Shape A's.</p>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="teal">The header</h3>
+      <table class="param-table">
+        <tr><th>Control</th><th>What it does</th></tr>
+        <tr><td class="param-name">SNAP and grid</td><td class="param-desc">SNAP puts new and dragged nodes on the grid. Drag the number beside it up or down to set the grid's divisions. Each panel has its own.</td></tr>
+        <tr><td class="param-name">INVERT</td><td class="param-desc">Reads the shape upside down, before Offset and Depth: a notch becomes an arch.</td></tr>
+        <tr><td class="param-name">OUT / IN</td><td class="param-desc">Direction: the shape flows out of the emitter or into it. With the emitter at 20 Hz, Out moves up the spectrum and In moves down.</td></tr>
+        <tr><td class="param-name">Power</td><td class="param-desc">Turns the layer on or off. With one layer off, the other plays alone; with both off, the curve is flat.</td></tr>
+      </table>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="teal">Editing the shape</h3>
+      <div class="prose">
+        <p>Click an empty spot to add a node, drag a node to move it, and right-click or Shift-click a node to delete it (double-clicking it deletes it too). Each segment has a diamond handle: drag it to bend the segment, double-click it to make the segment straight again. The first and last nodes move together, up and down only, so the shape always joins up with its next cycle. The node editor is greyed while the layer plays Flow.</p>
+        <p>The shape bar above the editor loads shapes from the library, steps through them with the arrows, and saves your own (see <a href="#presets">Presets &amp; Shapes</a>). Built in are Sine, Triangle, Saw Up, Saw Down, Square, and Sharkfin, from Engram's Node Shapes, and Notch, Flat Sine, and Soft Ramp, made for Rimpeling. <strong>Flow</strong>, after them in the list, plays a random shape that scrolls instead of nodes.</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="teal">Depth and Offset</h3>
+      <table class="param-table">
+        <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+        <tr><td class="param-name">Depth</td><td class="param-range">0&ndash;100 %<br>default 100</td><td class="param-desc">The left slider beside the editor. How far this layer cuts, as a share of the Master Depth: at 50 % with the Master Depth at &minus;48 dB the layer reaches &minus;24 dB. In Modulate the bending layer's Depth reads <strong>AMT</strong> and sets how far it bends (see <a href="#controls">Controls</a>).</td></tr>
+        <tr><td class="param-name">Offset</td><td class="param-range">&minus;100&ndash;100 %<br>default 0</td><td class="param-desc">The right slider. Moves the shape up or down before Depth maps it onto the cut, and clips what goes past the top or bottom. Up, only the lowest valleys cut, and the shape becomes a row of separate dips. Down, more of it cuts fully, and the shape becomes a row of narrow pass bands.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- MOTION -->
+  <section id="motion">
+    <div class="section-header teal">
+      <h2>Motion</h2>
+      <span class="section-tag">the dials under each shape</span>
+    </div>
+
+    <table class="param-table">
+      <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+      <tr><td class="param-name">CYCLES</td><td class="param-range">0.1&ndash;16<br>A 1, B 2</td><td class="param-desc">How many times the shape repeats across the spectrum, from 20 Hz to 20 kHz. Below 1, the bank shows only part of a cycle: a tilt or a slope that sweeps across.</td></tr>
+      <tr><td class="param-name">RATE</td><td class="param-range">0&ndash;16 Hz<br>A 0.25, B 0.085</td><td class="param-desc">How many times a second the whole shape crosses the spectrum, whatever Cycles is set to. Each frequency is swept Rate × Cycles times a second. At 0 the shape stands still where Phase puts it.</td></tr>
+      <tr><td class="param-name">Sync</td><td class="param-range">free / synced</td><td class="param-desc">The pill above RATE. Its left button locks the layer to your host's tempo and song position; RATE then becomes a division, the time one crossing of the spectrum takes, from 1/128 to 32 bars. While synced, drag the note on the right to make the division normal, dotted, or triplet. A locked layer lands in the same place every time the song passes the same bar.</td></tr>
+      <tr><td class="param-name">WARP</td><td class="param-range">&minus;100&ndash;100 %<br>default 0</td><td class="param-desc">Bends the shape's cycle: squeezed at its start (positive) or its middle (negative) and stretched at the other. A sine leans, a triangle's top narrows, a saw's ramp curves. A square does not change, because its edges sit exactly where Warp moves nothing.</td></tr>
+      <tr><td class="param-name">PHASE</td><td class="param-range">0&ndash;360&deg;</td><td class="param-desc">Moves the shape along the spectrum by a part of its cycle. At Rate 0 this is where the shape stays; moving, it sets where the pattern sits relative to the other layer.</td></tr>
+      <tr><td class="param-name">STEREO</td><td class="param-range">&minus;180&ndash;180&deg;</td><td class="param-desc">Offsets the right channel's shape from the left's by a part of its cycle. At 180&deg; one side dips where the other peaks.</td></tr>
+    </table>
+
+    <div class="note">
+      <strong>Changing speed mid-play</strong> &nbsp; Turning Rate or Cycles while the shape moves changes its speed without making the pattern jump. A layer you stop (Rate 0) glides to its Phase over a quarter of a second.
+    </div>
+  </section>
+
+  <!-- CONTROLS -->
+  <section id="controls">
+    <div class="section-header teal">
+      <h2>Controls</h2>
+      <span class="section-tag">the middle column</span>
+    </div>
+
+    <table class="param-table">
+      <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
+      <tr><td class="param-name">Mode</td><td class="param-range">BLEND, B &gt; A, A &gt; B</td><td class="param-desc">Click to step through. BLEND crossfades the two shapes. B &gt; A has B bend A instead, A &gt; B the other way round.</td></tr>
+      <tr><td class="param-name">BLEND</td><td class="param-range">0&ndash;100 %<br>default 50</td><td class="param-desc">In BLEND mode, how much of B's curve is crossfaded in over A's. 0 % is A alone, 100 % is B alone, 50 % the average of the two in dB. Greyed in the other modes.</td></tr>
+      <tr><td class="param-name">MIX</td><td class="param-range">0&ndash;100 %<br>default 100</td><td class="param-desc">The balance of the dry input and the bank's output. The bank stays close to the input's phase, so the mix doesn't comb.</td></tr>
+      <tr><td class="param-name">OUTPUT</td><td class="param-range">&minus;24&ndash;24 dB</td><td class="param-desc">The level after the mix.</td></tr>
+    </table>
+
+    <div class="sub-section" style="margin-top: 28px;">
+      <h3 class="purple">Bending: B &gt; A and A &gt; B</h3>
+      <div class="prose">
+        <p>In these modes one layer, the modulator, no longer draws a cut of its own. It bends the other layer's phase across the spectrum, the idea behind FM applied to a curve. Where the modulator rises, the carrier's ripples crowd together; where it falls, they spread apart. As the modulator moves, the squeeze travels.</p>
+        <p>The modulator turns purple and its Depth slider reads <strong>AMT</strong>: the amount of bend. At 100 % the bend is three times what a sine modulator needs to fold the carrier back on itself. The modulator's shape, Cycles, Rate, Warp, and Offset all shape the bend. The carrier's Depth is still its cut. A Sine modulator at 0.1&ndash;0.25 Cycles with AMT at a few percent, under a still carrier with a few wide notches, makes a phaser-like sweep.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESETS -->
+  <section id="presets">
+    <div class="section-header teal">
+      <h2>Presets &amp; Shapes</h2>
+      <span class="section-tag">two libraries</span>
+    </div>
+
+    <div class="prose" style="margin-bottom: 20px;">
+      <p>Rimpeling keeps two libraries. A <strong>preset</strong> (<code>.rimpeling</code>) is the whole plugin: every control and both shapes. A <strong>shape</strong> (<code>.shape</code>) is one layer: its nodes and its settings. The preset bar in the title bar and the shape bar in each panel work the same way.</p>
+    </div>
+
+    <table class="param-table">
+      <tr><th>Control</th><th>What it does</th></tr>
+      <tr><td class="param-name">INIT</td><td class="param-desc">Every control back to its default and both shapes to Sine. On a shape bar: that layer's shape to Sine and its controls to their defaults.</td></tr>
+      <tr><td class="param-name">&lsaquo; &rsaquo;</td><td class="param-desc">The previous or next entry in the list.</td></tr>
+      <tr><td class="param-name">Name and &or;</td><td class="param-desc">Opens the browser. Each entry shows a thumbnail of its curve at rest. Filter by label or folder, and rename, move, label, or delete your own entries.</td></tr>
+      <tr><td class="param-name">SAVE</td><td class="param-desc">Saves the current state under a name, in a folder, with labels and a note.</td></tr>
+    </table>
+
+    <div class="sub-section" style="margin-top: 28px;">
+      <h3 class="teal">Where the files live</h3>
+      <div class="prose">
+        <p>On macOS your own presets and shapes go to <code>~/Library/Audio/Presets/track+trace/Rimpeling</code>, in <code>Presets</code> and <code>Shapes</code>. The factory presets are installed for all users at <code>/Library/Audio/Presets/track+trace/Rimpeling/Presets</code>. Rimpeling reads both. On Windows your own go to <code>C:\Users\&lt;you&gt;\AppData\Roaming\track+trace\Rimpeling</code>.</p>
+        <p>To keep your library somewhere else, open the browser and click <code>CHANGE</code> next to the location at its foot.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Factory entries are write-protected</strong> &nbsp; Factory presets and the built-in shapes can't be overwritten, renamed, or deleted. Save a tweak under a new name. Picking a built-in shape keeps the layer's settings; picking a saved shape brings its settings with it.
+    </div>
+  </section>
+
+  <!-- UNDER THE HOOD -->
+  <section id="under-the-hood">
+    <div class="section-header teal">
+      <h2>Under the Hood</h2>
+      <span class="section-tag">how the engine works</span>
+    </div>
+
+    <div class="prose" style="margin-bottom: 20px;">
+      <p>This section is for the curious. Nothing in it is needed to use the plugin.</p>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="teal">A bank that adds back up to the input</h3>
+      <div class="prose">
+        <p>The bank is 64 two-pole resonators, one per band, spaced evenly in octaves. Each band's output goes through two weights: one on the band's current sample and one on its previous sample. Two weights per band let the bank set each band's phase as well as its level.</p>
+        <p>At rest the weights are a calibration: chosen so the 64 bands add back up to the input, in level and in phase. Between 40 Hz and 16 kHz the sum is within about 0.5 dB of the input. Because the bank sums close to the input's phase, the dry/wet Mix is a plain linear blend and does not comb. The resonators are redesigned for your host's sample rate, from 44.1 to 192 kHz, so every band sits at the same frequency at every rate.</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="teal">Solving the weights</h3>
+      <div class="prose">
+        <p>The curve asks for a level at each frequency. Rimpeling turns that level into a target response with the smallest possible phase change (its minimum phase), then finds the 128 weights whose combined response is closest to that target at 200 frequencies across the spectrum, with each error counted relative to the level asked for, close to an error in dB. That is a least-squares problem, and it is solved from scratch every 64 samples at 48 kHz (128 at 96 kHz), about 750 times a second.</p>
+        <p>The solve uses no history: the same curve always gives the same weights. Between solves the weights ramp in a straight line, sample by sample, so the bank's levels glide from one solve to the next. A curve that hasn't changed since the last block costs nothing to solve.</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="teal">Why the weights sit after the filters</h3>
+      <div class="prose">
+        <p>The weights sit after the resonators, never inside them. The resonators' own settings never change while audio plays, so moving the curve adds none of the transients that retuning a filter causes. It also keeps the left and right channels identical where their curves match: the same resonators run on both sides, so a centred sound stays centred.</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="teal">Numbers</h3>
+      <table class="param-table">
+        <tr><th>Item</th><th>Value</th></tr>
+        <tr><td class="param-name">Bands</td><td class="param-desc">64, 20 Hz &ndash; 20 kHz, two weights each</td></tr>
+        <tr><td class="param-name">Control rate</td><td class="param-desc">About 750 updates a second at every sample rate</td></tr>
+        <tr><td class="param-name">Floor</td><td class="param-desc">&minus;72 dB, the deepest the curve asks for</td></tr>
+        <tr><td class="param-name">Latency</td><td class="param-desc">0 samples</td></tr>
+        <tr><td class="param-name">Tail</td><td class="param-desc">About 0.1 s, the ringing of a cut low band</td></tr>
+        <tr><td class="param-name">Processing</td><td class="param-desc">Double precision in the bank (the lowest bands need it)</td></tr>
+        <tr><td class="param-name">CPU</td><td class="param-desc">About 5 % of one core while the curve moves, roughly double with a Stereo offset (measured offline on the development Mac); a still curve costs well under 1 %</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- INTERACTION -->
+  <section id="interaction">
+    <div class="section-header teal">
+      <h2>Dials &amp; Controls</h2>
+      <span class="section-tag">interaction reference</span>
+    </div>
+
+    <table class="param-table">
+      <tr><th>Gesture</th><th>Action</th></tr>
+      <tr><td class="param-name">Drag</td><td class="param-desc">Change a value: up or down on a dial, along the track on a slider. A dial covers its range in 150 px.</td></tr>
+      <tr><td class="param-name">Shift-drag</td><td class="param-desc">Fine adjustment. Shift can be pressed or released partway through a drag.</td></tr>
+      <tr><td class="param-name">Click a value</td><td class="param-desc">Arms it for typing: type a number to set it. The window's and emitter's values take <code>2k</code>, <code>-12</code>, and the like.</td></tr>
+      <tr><td class="param-name">Double-click</td><td class="param-desc">Resets a dial, slider, or value to its default.</td></tr>
+      <tr><td class="param-name">Arrow keys</td><td class="param-desc">Nudge a dial by 1 % of its range (Shift: 5 %), a slider by 1 % (Shift: 0.1 %).</td></tr>
+      <tr><td class="param-name">Spectrum view</td><td class="param-desc">Drag the window's bars, taper handles, and outside levels, the emitter, and Smooth's handles directly on the view (see <a href="#window">Window &amp; Emitter</a>).</td></tr>
+      <tr><td class="param-name">Bypass</td><td class="param-desc">The power button in the title bar fades to the dry input and back.</td></tr>
+    </table>
+
+    <div class="note teal">
+      <strong>The version</strong> &nbsp; The version number sits in the title bar, to the left of the power button. Quote it when you report an issue.
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a[href^="#"]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
