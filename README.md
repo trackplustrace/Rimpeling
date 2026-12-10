@@ -26,10 +26,14 @@ moves: it slides up or down the spectrum at a free rate or one synced to your ho
 shape dips, those frequencies are cut, and as it moves the cuts travel with it.
 
 Two layers each hold a shape. **Blend** crossfades between them. **Modulate** lets one layer bend
-the other's phase as it moves, the idea behind FM applied to a curve across the spectrum.
+the other's phase as it moves, the idea behind FM applied to a curve across the spectrum, and
+**Amount** sets how far. **Speed** moves both layers faster or slower together, and **Link** makes
+B follow A's Cycles, Rate, and sync.
 
 **It only cuts.** A flat curve passes your audio through, and a shape takes level away where it
-dips. [Levels](#levels) lists where the bank strays from that.
+dips. To lift a shape above your audio, raise **Output** and set **Master Depth** that much deeper:
+the tops of the shape then sit above the input and the dips stay where they were. [Levels](#levels)
+lists where the bank strays from that.
 
 **The filters never retune.** Motion only changes how loud each band is, so the bank itself stays
 the same while audio plays, and the shape moves across it.
@@ -39,7 +43,8 @@ stereo movement where the left and right channels read the shape at different po
 
 ## What you need
 
-macOS 12 Monterey (or later) or Windows 10 64-bit (or later), and a host that loads VST3 plugins.
+macOS 12 Monterey (or later) or Windows 11, and a host that loads VST3 plugins.
+On macOS, Rimpeling is tested on 26 Tahoe in Ableton Live 12.3.
 On Windows, Rimpeling needs a processor with AVX2, as Live 12 does.
 
 ## Installing on macOS
@@ -105,7 +110,8 @@ is worth reporting.
 ## Levels
 
 Nothing in Rimpeling feeds back, so a setting cannot make your audio run away. **Output** sets
-the level after the bank, and **Mix** blends the result with the dry signal.
+the level after the bank, from -24 to +24 dB. There is no dry/wet control: the power button in the
+title bar fades to your dry audio and back.
 
 The bank follows the input closely but not exactly. A shape with sharp vertical edges, a square
 for example, can lift a narrow region by up to about 2 dB as an edge passes. Below about 40 Hz

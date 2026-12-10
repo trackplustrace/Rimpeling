@@ -406,7 +406,7 @@
     <div class="label">track+trace</div>
     <h1>RIMPELING</h1>
     <p class="tagline">A filter bank that follows a moving drawn curve. Your audio runs through 64 fixed bands, and a shape you draw sets each band's level as it moves across the spectrum.</p>
-    <span class="version-badge">v1.0 Beta</span>
+    <span class="version-badge">v1.1 Beta</span>
   </div>
 
   <img class="shot" src="assets/rimpeling.png" alt="The Rimpeling plugin window: the spectrum view across the top, Shape A and Shape B below it with the Controls column between them.">
@@ -434,7 +434,7 @@
     <div class="sub-section">
       <h3 class="teal">It only cuts</h3>
       <div class="prose">
-        <p>With the curve flat, your audio passes through the bank close to unchanged. Every shape takes level away where it dips and never adds a boost or a resonant peak. <strong>Master Depth</strong> sets how far the deepest point of the curve cuts, down to &minus;72 dB.</p>
+        <p>With the curve flat, your audio passes through the bank close to unchanged. Every shape takes level away where it dips and never adds a resonant peak. <strong>Master Depth</strong> sets how far the deepest point of the curve cuts, down to &minus;72 dB. To lift a shape above your audio, raise <strong>Output</strong> and set Master Depth that much deeper: at Output +6 dB and Master Depth &minus;54 dB the tops of the shape sit 6 dB above the input and the dips stay at &minus;48 dB.</p>
       </div>
     </div>
 
@@ -502,7 +502,7 @@
       <text class="grp" x="20" y="152">THE AUDIO</text>
       <rect class="box in" x="20" y="166" width="100" height="40"/><text class="t in" x="70" y="190" text-anchor="middle">Input</text>
       <rect class="box core" x="180" y="160" width="560" height="52"/><text class="t core" x="460" y="182" text-anchor="middle">Filter bank: 64 fixed bands</text><text class="t" x="460" y="200" text-anchor="middle" font-size="9">each band's level set from the curve, about 750 times a second</text>
-      <rect class="box" x="780" y="166" width="80" height="40"/><text class="t" x="820" y="184" text-anchor="middle">Mix</text><text class="t" x="820" y="198" text-anchor="middle" font-size="9">Output</text>
+      <rect class="box" x="780" y="166" width="80" height="40"/><text class="t" x="820" y="190" text-anchor="middle">Output</text>
       <path class="wire" d="M120 186 H180"/>
       <path class="wire" d="M740 186 H780"/>
       <path class="wire" d="M150 186 V230 H820 V206" stroke-dasharray="3 3"/>
@@ -510,7 +510,7 @@
     </svg>
 
     <div class="prose" style="margin-top: 16px;">
-      <p>The two shapes are combined by <strong>Mode</strong>: crossfaded, or one bending the other. <strong>Contrast</strong> and <strong>Master Depth</strong> scale the result, and the <strong>window</strong> limits where it acts. The finished curve sets the 64 band levels. The audio itself goes through the bank once; <strong>Mix</strong> blends the bank's output with the dry input and <strong>Output</strong> sets the level. The title-bar power button bypasses the whole plugin with a short fade.</p>
+      <p>The two shapes are combined by <strong>Mode</strong>: crossfaded, or one bending the other. <strong>Contrast</strong> and <strong>Master Depth</strong> scale the result, and the <strong>window</strong> limits where it acts. The finished curve sets the 64 band levels. The audio itself goes through the bank once, and <strong>Output</strong> sets the level after it. <strong>Speed</strong> sets how fast both shapes move. The title-bar power button bypasses the whole plugin with a short fade.</p>
       <p>Rimpeling reports no latency: nothing looks ahead.</p>
     </div>
   </section>
@@ -523,23 +523,23 @@
     </div>
 
     <div class="prose" style="margin-bottom: 20px;">
-      <p>The default patch is two sines, A moving out and B moving in at a different speed, blended half and half. Turn Blend to 0 % to hear A alone: one ripple travelling up the spectrum. From there, change one thing at a time and watch the spectrum view, which draws what the bank is doing.</p>
+      <p>The default patch is two sines, A moving out and B moving in at a different speed, blended half and half (BLEND in the middle). Turn BLEND fully left to hear A alone: one ripple travelling up the spectrum. From there, change one thing at a time and watch the spectrum view, which draws what the bank is doing.</p>
     </div>
 
     <table class="param-table">
       <tr><th>Motion</th><th>How to set it up</th></tr>
-      <tr><td class="param-name">Travelling ripple</td><td class="param-desc">One layer (Blend at 0 % or 100 %), a Sine at 2&ndash;6 Cycles, Rate around 0.1&ndash;0.5 Hz. The ripples move up the spectrum with Direction Out from the emitter at 20 Hz.</td></tr>
+      <tr><td class="param-name">Travelling ripple</td><td class="param-desc">One layer (BLEND fully left or right), a Sine at 2&ndash;6 Cycles, Rate around 0.1&ndash;0.5 Hz. The ripples move up the spectrum with Direction Out from the emitter at 20 Hz.</td></tr>
       <tr><td class="param-name">Slow tilt</td><td class="param-desc">Cycles below 1: the bank shows only part of a cycle, a slope that sweeps across. Saw Up at Cycles 0.5 tips the balance from dark to bright.</td></tr>
-      <tr><td class="param-name">Standing wave</td><td class="param-desc">Two Sines with the same Cycles and Rate, A Out and B In, B's Phase at 90&deg;, Blend 50 %. The ripples stop travelling and pulse in place: each peak sinks into a trough and rises back. Sync both layers to the same division, or the still points land somewhere new each time a preset loads.</td></tr>
-      <tr><td class="param-name">Tremolo in one band</td><td class="param-desc">A standing wave with the window's bars around the range you want and tapers on both, so only the mids dip and recover. See the Mid Tremolo preset.</td></tr>
+      <tr><td class="param-name">Standing wave</td><td class="param-desc">Two Sines with the same Cycles and Rate, A Out and B In, B's Phase at 90&deg;, BLEND in the middle. LINK keeps B's Cycles, Rate and sync on A's. The ripples stop travelling and pulse in place: each peak sinks into a trough and rises back. Sync both layers to the same division, or the still points land somewhere new each time a preset loads.</td></tr>
+      <tr><td class="param-name">Tremolo in one band</td><td class="param-desc">A standing wave with the window's bars around the range you want and tapers on both, so only the mids dip and recover. See the Mid Flutter preset.</td></tr>
       <tr><td class="param-name">Endless rise</td><td class="param-desc">A travelling ripple with long tapers on both window edges, so each ripple fades in at the bottom and out at the top. See the Barberpole preset.</td></tr>
       <tr><td class="param-name">Flow from the middle</td><td class="param-desc">Drag the emitter to 1 kHz: the ripples flow out of it both ways, mirrored. Smooth rounds the point where the two halves meet.</td></tr>
-      <tr><td class="param-name">Bending</td><td class="param-desc">Set Mode to B &gt; A. B no longer adds its own cut; it bends A's ripples, crowding them together in one part of the spectrum and pulling them apart in another. B's AMT sets how far. See Accordion and Whip.</td></tr>
+      <tr><td class="param-name">Bending</td><td class="param-desc">Set Mode to B &gt; A. B no longer adds its own cut; it bends A's ripples, crowding them together in one part of the spectrum and pulling them apart in another. AMOUNT sets how far. See Accordion and Whip.</td></tr>
       <tr><td class="param-name">Moving width</td><td class="param-desc">Stereo at 90&deg;&ndash;180&deg; offsets the right channel's shape from the left's, so the two sides dip at different frequencies and the difference travels.</td></tr>
     </table>
 
     <div class="note teal">
-      <strong>The factory presets</strong> &nbsp; Eleven presets show these ideas worked out: Barberpole, Pulsing Ripple, Mid Tremolo, Mid Flutter, Split Pan, Accordion, Bloom, Crosscurrent, Beat Riser, Beat Tilt, and Whip. Hover over a preset's name in the bar to read its note: what it does and which control to try first.
+      <strong>The factory presets</strong> &nbsp; Eight presets show these ideas worked out: Barberpole, Pulsing Ripple, Mid Flutter, Split Pan, Accordion, Crosscurrent, Beat Tilt, and Whip. Hover over a preset's name in the bar to read its note: what it does and which control to try first.
     </div>
   </section>
 
@@ -551,7 +551,7 @@
     </div>
 
     <div class="prose" style="margin-bottom: 20px;">
-      <p>The view across the top draws the curve on the frequency axis, 20 Hz to 20 kHz, with level in dB down the side. The scale follows the Master Depth, so the curve's deepest possible point is always at the bottom of the view.</p>
+      <p>The view across the top draws the curve on the frequency axis, 20 Hz to 20 kHz, with level in dB down the side: the level coming out against the level going in, so Output moves the curve. The scale follows the Master Depth and Output, so the curve's deepest possible point is always at the bottom of the view, and a shape lifted with Output shows its tops above the 0 dB line.</p>
     </div>
 
     <table class="param-table">
@@ -566,7 +566,7 @@
       <h3 class="teal">Master Depth and Contrast</h3>
       <table class="param-table">
         <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
-        <tr><td class="param-name">Master Depth</td><td class="param-range">&minus;72&ndash;0 dB<br>default &minus;48</td><td class="param-desc">The slider left of the view. How far the deepest point of the curve cuts. Each shape's Depth is a share of it, so this one control makes everything deeper or shallower. Its travel is finest near 0 dB.</td></tr>
+        <tr><td class="param-name">Master Depth</td><td class="param-range">&minus;72&ndash;0 dB<br>default &minus;48</td><td class="param-desc">The slider left of the view. How far the deepest point of the curve cuts, for both shapes. Its travel is finest near 0 dB.</td></tr>
         <tr><td class="param-name">Contrast</td><td class="param-range">0&ndash;300 %<br>default 100</td><td class="param-desc">The slider right of the view. Above 100 % it pushes the curve out from its middle towards no cut and full depth, so a sine spends longer at its top and bottom and crosses quickly in between. Below 100 % it draws the curve in towards the middle; at 0 % the curve is a still cut at half depth. It never cuts deeper than the Master Depth and never boosts.</td></tr>
       </table>
       <div class="note">
@@ -622,7 +622,7 @@
       <table class="param-table">
         <tr><th>Control</th><th>What it does</th></tr>
         <tr><td class="param-name">SNAP and grid</td><td class="param-desc">SNAP puts new and dragged nodes on the grid. Drag the number beside it up or down to set the grid's divisions. Each panel has its own.</td></tr>
-        <tr><td class="param-name">INVERT</td><td class="param-desc">Reads the shape upside down, before Offset and Depth: a notch becomes an arch.</td></tr>
+        <tr><td class="param-name">INVERT</td><td class="param-desc">Reads the shape upside down, before Offset: a notch becomes an arch.</td></tr>
         <tr><td class="param-name">OUT / IN</td><td class="param-desc">Direction: the shape flows out of the emitter or into it. With the emitter at 20 Hz, Out moves up the spectrum and In moves down.</td></tr>
         <tr><td class="param-name">Power</td><td class="param-desc">Turns the layer on or off. With one layer off, the other plays alone; with both off, the curve is flat.</td></tr>
       </table>
@@ -637,11 +637,10 @@
     </div>
 
     <div class="sub-section">
-      <h3 class="teal">Depth and Offset</h3>
+      <h3 class="teal">Offset</h3>
       <table class="param-table">
         <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
-        <tr><td class="param-name">Depth</td><td class="param-range">0&ndash;100 %<br>default 100</td><td class="param-desc">The left slider beside the editor. How far this layer cuts, as a share of the Master Depth: at 50 % with the Master Depth at &minus;48 dB the layer reaches &minus;24 dB. In Modulate the bending layer's Depth reads <strong>AMT</strong> and sets how far it bends (see <a href="#controls">Controls</a>).</td></tr>
-        <tr><td class="param-name">Offset</td><td class="param-range">&minus;100&ndash;100 %<br>default 0</td><td class="param-desc">The right slider. Moves the shape up or down before Depth maps it onto the cut, and clips what goes past the top or bottom. Up, only the lowest valleys cut, and the shape becomes a row of separate dips. Down, more of it cuts fully, and the shape becomes a row of narrow pass bands.</td></tr>
+        <tr><td class="param-name">Offset</td><td class="param-range">&minus;100&ndash;100 %<br>default 0</td><td class="param-desc">The slider beside the editor. Moves the shape up or down before the Master Depth maps it onto the cut, and clips what goes past the top or bottom. Up, only the lowest valleys cut, and the shape becomes a row of separate dips. Down, more of it cuts fully, and the shape becomes a row of narrow pass bands.</td></tr>
       </table>
     </div>
   </section>
@@ -678,16 +677,18 @@
     <table class="param-table">
       <tr><th>Control</th><th>Range</th><th>What it does</th></tr>
       <tr><td class="param-name">Mode</td><td class="param-range">BLEND, B &gt; A, A &gt; B</td><td class="param-desc">Click to step through. BLEND crossfades the two shapes. B &gt; A has B bend A instead, A &gt; B the other way round.</td></tr>
-      <tr><td class="param-name">BLEND</td><td class="param-range">0&ndash;100 %<br>default 50</td><td class="param-desc">In BLEND mode, how much of B's curve is crossfaded in over A's. 0 % is A alone, 100 % is B alone, 50 % the average of the two in dB. Greyed in the other modes.</td></tr>
-      <tr><td class="param-name">MIX</td><td class="param-range">0&ndash;100 %<br>default 100</td><td class="param-desc">The balance of the dry input and the bank's output. The bank stays close to the input's phase, so the mix doesn't comb.</td></tr>
-      <tr><td class="param-name">OUTPUT</td><td class="param-range">&minus;24&ndash;24 dB</td><td class="param-desc">The level after the mix.</td></tr>
+      <tr><td class="param-name">BLEND</td><td class="param-range">A 100 %&ndash;B 100 %<br>default A=B</td><td class="param-desc">In BLEND mode, the crossfade between the two shapes, from the middle. Fully left is A alone, fully right is B alone, the middle the average of the two in dB. In B &gt; A and A &gt; B the same dial is AMOUNT.</td></tr>
+      <tr><td class="param-name">AMOUNT</td><td class="param-range">0&ndash;100 %<br>default 10</td><td class="param-desc">In B &gt; A and A &gt; B, how far the purple shape bends the other. Most of the dial's travel sits between 1 and 15 %, where the bends are. Each mode keeps its own value, so switching back finds BLEND where you left it.</td></tr>
+      <tr><td class="param-name">SPEED</td><td class="param-range">&times;0.25&ndash;&times;4<br>default &times;1</td><td class="param-desc">How fast both shapes move, together. Their Rates keep their ratio, so the pattern they make together keeps its shape and plays faster or slower. A synced shape moves in whole steps of twice or half as fast, so it stays on the beat.</td></tr>
+      <tr><td class="param-name">LINK</td><td class="param-range">on / off<br>default off</td><td class="param-desc">B follows A's Cycles, Rate and Sync. B keeps its own Phase and Direction, so a standing wave stays in step while you change A. B's own settings come back when LINK is off.</td></tr>
+      <tr><td class="param-name">OUTPUT</td><td class="param-range">&minus;24&ndash;24 dB</td><td class="param-desc">The level after the bank. Raise it and set Master Depth that much deeper to lift a shape above your audio. There is no dry/wet control: the power button in the title bar fades to your dry audio and back.</td></tr>
     </table>
 
     <div class="sub-section" style="margin-top: 28px;">
       <h3 class="purple">Bending: B &gt; A and A &gt; B</h3>
       <div class="prose">
         <p>In these modes one layer, the modulator, no longer draws a cut of its own. It bends the other layer's phase across the spectrum, the idea behind FM applied to a curve. Where the modulator rises, the carrier's ripples crowd together; where it falls, they spread apart. As the modulator moves, the squeeze travels.</p>
-        <p>The modulator turns purple and its Depth slider reads <strong>AMT</strong>: the amount of bend. At 100 % the bend is three times what a sine modulator needs to fold the carrier back on itself. The modulator's shape, Cycles, Rate, Warp, and Offset all shape the bend. The carrier's Depth is still its cut. A Sine modulator at 0.1&ndash;0.25 Cycles with AMT at a few percent, under a still carrier with a few wide notches, makes a phaser-like sweep.</p>
+        <p>The modulator turns purple, and so does the column's dial, which now reads <strong>AMOUNT</strong>: the amount of bend. At 100 % the bend is three times what a sine modulator needs to fold the carrier back on itself. The modulator's shape, Cycles, Rate, Warp, and Offset all shape the bend. The carrier cuts to the Master Depth. A Sine modulator at 0.1&ndash;0.25 Cycles with AMOUNT at a few percent, under a still carrier with a few wide notches, makes a phaser-like sweep.</p>
       </div>
     </div>
   </section>
@@ -739,7 +740,7 @@
       <h3 class="teal">A bank that adds back up to the input</h3>
       <div class="prose">
         <p>The bank is 64 two-pole resonators, one per band, spaced evenly in octaves. Each band's output goes through two weights: one on the band's current sample and one on its previous sample. Two weights per band let the bank set each band's phase as well as its level.</p>
-        <p>At rest the weights are a calibration: chosen so the 64 bands add back up to the input, in level and in phase. Between 40 Hz and 16 kHz the sum is within about 0.5 dB of the input. Because the bank sums close to the input's phase, the dry/wet Mix is a plain linear blend and does not comb. The resonators are redesigned for your host's sample rate, from 44.1 to 192 kHz, so every band sits at the same frequency at every rate.</p>
+        <p>At rest the weights are a calibration: chosen so the 64 bands add back up to the input, in level and in phase. Between 40 Hz and 16 kHz the sum is within about 0.5 dB of the input. The bank sums close to the input's phase, so the curve changes level without smearing timing. The resonators are redesigned for your host's sample rate, from 44.1 to 192 kHz, so every band sits at the same frequency at every rate.</p>
       </div>
     </div>
 
